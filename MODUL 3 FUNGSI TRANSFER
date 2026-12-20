@@ -1,0 +1,615 @@
+>> % MODUL 3 FUNGSI TRANSFER
+>> % SOAL NO 1
+>> % CONTOH 3.1
+>> num = [1 1]
+
+num = 1×2
+1	1
+
+>> den = [1 3 1]
+
+den = 1×3
+1	3	1
+
+>> % Membuat fungsi transfer
+>> sys = tf(num,den)
+
+sys = 
+
+s + 1
+-------------
+s^2 + 3 s + 1
+
+Continuous-time transfer function.
+Model Properties
+>> % Mengubah ke model zpk
+>> sys_zpk = zpk(sys) 
+
+sys_zpk = 
+
+(s+1)
+-------------------
+(s+2.618) (s+0.382)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % CONTOH 3.2
+>> z = -2
+
+z =
+
+-2
+
+>> p = [-1 -1 -3]
+
+p = 1×3
+-1	-1	-3
+
+>> k = 1
+
+k =
+
+1
+
+>> % membuat model zpk
+>> sys = zpk(z,p,k)
+
+sys = 
+
+(s+2)
+-------------
+(s+1)^2 (s+3)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % mengubah ke model fungsi transfer
+>> sys_tf = tf(sys) 
+
+sys_tf = 
+
+s + 2
+---------------------
+s^3 + 5 s^2 + 7 s + 3
+
+Continuous-time transfer function.
+Model Properties
+>> % CONTOH 3.3
+>> % menetapkan variabel s, sebagaI variabel dari fungsi transfer
+>> s = tf('s')
+
+s = 
+
+s
+
+Continuous-time transfer function.
+Model Properties
+>> sys = (s+1)/(s^2+2*s+1)
+
+sys = 
+
+s + 1
+-------------
+s^2 + 2 s + 1
+
+Continuous-time transfer function.
+Model Properties
+>> % Mengembalikan fungsi transfer dalam bentuk terfaktor
+>> s = zpk('s')
+
+s = 
+
+s
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> sys = (s+1)/(s^2+2*s+1)
+
+sys = 
+
+(s+1)
+-------
+(s+1)^2
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % CONTOH 3.4
+>> % Menetapkan variabel s, sebagai variabel dari fungsi transfer
+>> s = zpk('s')
+
+s = 
+
+s
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> sys = ((s+2)*(s-1))/(((s+3)^2)*(s-5))
+
+sys = 
+
+   (s+2) (s-1)
+  -------------
+  (s+3)^2 (s-5)
+ 
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % Mengembalikan fungsi transfer dalam bentuk polinomial
+>> s = tf('s')
+
+s = 
+
+  s
+ 
+Continuous-time transfer function.
+Model Properties
+>> sys = ((s+2)*(s-1))/(((s+3)^2)*(s-5))
+
+sys = 
+
+       s^2 + s - 2
+  ---------------------
+  s^3 + s^2 - 21 s - 45
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+  
+>> % SOAL NO 2
+>> % a. Rasio terfaktor (Factored Form)
+>> % b. Rasio polynomial (Polynomial Form)
+>> % Zero, Pole dan Gain
+>> z = [-15 -26 -72]
+
+z = 1×3
+-15	-26	-72
+
+>> p = [0 -55 -56 roots([1 5 30])' roots([1 27 52])']
+
+p = 1×7 complex
+0.0000 + 0.0000i	-55.0000 + 0.0000i	-56.0000 + 0.0000i	-2.5000 - 4.8734i	-2.5000 + 4.8734i	⋯
+Display all 7 columns
+
+>> k = 5
+
+k =
+
+5
+
+>> % Membuat fungsi transfer ZPK
+>> Gzpk = zpk(z,p,k)
+
+Gzpk = 
+
+5 (s+15) (s+26) (s+72)
+---------------------------------------------------
+s (s+55) (s+56) (s+24.91) (s+2.087) (s^2 + 5s + 30)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> disp('Bentuk Factored:')
+Bentuk Factored:
+>> Gzpk
+
+Gzpk = 
+
+5 (s+15) (s+26) (s+72)
+---------------------------------------------------
+s (s+55) (s+56) (s+24.91) (s+2.087) (s^2 + 5s + 30)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % Konversi ke Polynomial
+>> Gtf = tf(Gzpk)
+
+Gtf = 
+
+                          5 s^3 + 565 s^2 + 16710 s + 140400
+  ----------------------------------------------------------------------------------
+  s^7 + 143 s^6 + 6849 s^5 + 1.237e05 s^4 + 7.887e05 s^3 + 3.469e06 s^2 + 4.805e06 s
+ 
+Continuous-time transfer function.
+Model Properties
+>> disp('Bentuk Polynomial:')
+Bentuk Polynomial:
+>> % Mengambil koefisien
+>> [num,den] = tfdata(Gtf,'v')
+
+num = 1×8
+0	0	0	0	5	565	16710	140400
+
+
+den = 1×8
+106 ×
+0.0000	0.0001	0.0068	0.1237	0.7887	3.4688	4.8048	0
+
+>> disp('Koefisien Pembilang:')
+Koefisien Pembilang:
+>> disp(num)
+           0           0           0           0           5         565       16710      140400
+
+>> disp('Koefisien Penyebut:')
+Koefisien Penyebut:
+>> disp(den)
+   1.0e+06 *
+
+    0.0000    0.0001    0.0068    0.1237    0.7887    3.4688    4.8048         0
+
+
+  
+>> % SOAL NO 3
+>> % NILAI ZPK SOAL NO 3
+>> num = [1 25 20 15 42]
+
+num = 1×5
+1	25	20	15	42
+
+>> den = [1 13 9 37 35 50]
+
+den = 1×6
+1	13	9	37	35	50
+
+>> Gtf  = tf(num, den)
+
+Gtf = 
+
+s^4 + 25 s^3 + 20 s^2 + 15 s + 42
+-----------------------------------------
+s^5 + 13 s^4 + 9 s^3 + 37 s^2 + 35 s + 50
+
+Continuous-time transfer function.
+Model Properties
+>> Gzpk = zpk(Gtf)
+
+Gzpk = 
+
+(s+24.2) (s+1.35) (s^2 - 0.5462s + 1.286)
+------------------------------------------------------
+(s+12.5) (s^2 + 1.463s + 1.493) (s^2 - 0.964s + 2.679)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % Cek nilai zero, pole, dan gain 
+>> z = zero(Gtf)
+
+z = 4×1 complex
+-24.1961 + 0.0000i
+-1.3501 + 0.0000i
+0.2731 + 1.1005i
+0.2731 - 1.1005i
+
+>> p = pole(Gtf)
+
+p = 5×1 complex
+-12.5010 + 0.0000i
+0.4820 + 1.5641i
+0.4820 - 1.5641i
+-0.7315 + 0.9788i
+-0.7315 - 0.9788i
+
+>> k = Gzpk.K
+
+k =
+
+1
+
+>> % Membuat fungsi transfer ZPK
+>> Gzpk = zpk(z,p,k)
+
+Gzpk = 
+
+(s+24.2) (s+1.35) (s^2 - 0.5462s + 1.286)
+------------------------------------------------------
+(s+12.5) (s^2 + 1.463s + 1.493) (s^2 - 0.964s + 2.679)
+
+Continuous-time zero/pole/gain model.
+Model Properties
+>> disp('Bentuk Factored:')
+Bentuk Factored:
+>> Gzpk
+
+Gzpk = 
+
+        (s+24.2) (s+1.35) (s^2 - 0.5462s + 1.286)
+  ------------------------------------------------------
+  (s+12.5) (s^2 + 1.463s + 1.493) (s^2 - 0.964s + 2.679)
+ 
+Continuous-time zero/pole/gain model.
+Model Properties
+>> % Mengambil koefisien
+>> [num,den] = tfdata(Gtf,'v')
+
+num = 1×6
+0	1	25	20	15	42
+
+
+den = 1×6
+1	13	9	37	35	50
+
+>> disp('Koefisien Pembilang:')
+Koefisien Pembilang:
+>> disp(num)
+     0     1    25    20    15    42
+
+>> disp('Koefisien Penyebut:')
+Koefisien Penyebut:
+>> disp(den)
+     1    13     9    37    35    50
+
+
+  
+>> % SOAL NO 4
+>> %  bentuk partial-fraction expansion 
+>> % Koefisien pembilang dan penyebut
+>> num = [-5 -70]
+
+num = 1×2
+-5	-70
+
+>> den = [0 -45 -55 (roots([1 7 110]))' (roots([1 6 95]))']
+
+den = 1×7 complex
+0.0000 + 0.0000i	-45.0000 + 0.0000i	-55.0000 + 0.0000i	⋯
+Display all 7 columns
+
+>> % Partial Fraction Expansion
+>> [r,p,k] = residue(num,den)
+
+r = 5×1 complex
+0.0854 + 0.2280i
+-0.2365 + 0.7324i
+-1.0276 - 0.0600i
+1.1956 + 0.4479i
+-0.0168 - 1.3483i
+
+
+p = 5×1 complex
+-1.3722 + 0.3319i
+-0.5451 - 0.6359i
+0.3373 - 0.5175i
+-0.0925 + 0.5643i
+0.4503 + 0.2571i
+
+
+k =
+
+     []
+
+>> disp('Nilai Residue:')
+Nilai Residue:
+>> disp(r)
+   0.0854 + 0.2280i
+  -0.2365 + 0.7324i
+  -1.0276 - 0.0600i
+   1.1956 + 0.4479i
+  -0.0168 - 1.3483i
+
+>> disp('Nilai Pole:')
+Nilai Pole:
+>> disp(p)
+  -1.3722 + 0.3319i
+  -0.5451 - 0.6359i
+   0.3373 - 0.5175i
+  -0.0925 + 0.5643i
+   0.4503 + 0.2571i
+
+>> disp('Direct Term:')
+Direct Term:
+>> disp(k)
+
+
+  
+>> % SOAL NO 5
+>> % A
+>> %  bentuk polynomial dan bentuk terfaktor
+>> % Membuat fungsi transfer
+>> G = 45*(s^2+37*s+74)*(s^3+28*s^2+32*s+16)/((s+39)*(s+47)*(s^2+2*s+100)*(s^3+27*s^2+18*s+15))
+
+G =
+
+((45*s^2 + 1665*s + 3330)*(s^3 + 28*s^2 + 32*s + 16))/((s + 39)*(s + 47)*(s^2 + 2*s + 100)*(s^3 + 27*s^2 + 18*s + 15))
+>> % Menampilkan bentuk symbolic
+>> disp('Fungsi Transfer:')
+Fungsi Transfer:
+>> pretty(G)
+2 3 2
+(45 s + 1665 s + 3330) (s + 28 s + 32 s + 16)
+-----------------------------------------------------------
+2 3 2
+(s + 39) (s + 47) (s + 2 s + 100) (s + 27 s + 18 s + 15)
+
+>> % Bentuk polynomial
+>> [num,den] = numden(G)
+
+num =
+
+45*(s^2 + 37*s + 74)*(s^3 + 28*s^2 + 32*s + 16)
+
+
+den =
+
+(s + 39)*(s + 47)*(s^2 + 2*s + 100)*(s^3 + 27*s^2 + 18*s + 15)
+>> num_poly = expand(num)
+
+num_poly =
+
+45*s^5 + 2925*s^4 + 51390*s^3 + 147240*s^2 + 133200*s + 53280
+>> den_poly = expand(den)
+
+den_poly =
+
+s^7 + 115*s^6 + 4499*s^5 + 70700*s^4 + 553692*s^3 + 5201463*s^2 + 3483390*s + 2749500
+>> disp('Pembilang Polynomial:')
+Pembilang Polynomial:
+>> disp(num_poly)
+45*s^5 + 2925*s^4 + 51390*s^3 + 147240*s^2 + 133200*s + 53280
+>> disp('Penyebut Polynomial:')
+Penyebut Polynomial:
+>> disp(den_poly)
+s^7 + 115*s^6 + 4499*s^5 + 70700*s^4 + 553692*s^3 + 5201463*s^2 + 3483390*s + 2749500
+>> % Bentuk terfaktor
+>> disp('Bentuk Factored:')
+Bentuk Factored:
+>> factor(num_poly)
+
+ans =
+
+[45, s^2 + 37*s + 74, s^3 + 28*s^2 + 32*s + 16]
+>> factor(den_poly)
+
+ans =
+
+[s + 47, s + 39, s^2 + 2*s + 100, s^3 + 27*s^2 + 18*s + 15]
+>> % Konversi ke Transfer Function
+>> num_coef = sym2poly(num_poly)
+
+num_coef = 1×6
+45	2925	51390	147240	133200	53280
+
+>> den_coef = sym2poly(den_poly)
+
+den_coef = 1×8
+1	115	4499	70700	553692	5201463	3483390	2749500
+
+>> Gtf = tf(double(num_coef),double(den_coef))
+
+Gtf = 
+
+                                                                         
+            45 s^5 + 2925 s^4 + 51390 s^3 + 147240 s^2 + 133200 s + 53280
+                                                                         
+  ---------------------------------------------------------------------------------
+                                                                                   
+  s^7 + 115 s^6 + 4499 s^5 + 70700 s^4 + 553692 s^3 + 5.201e06 s^2 + 3.483e06 s    
+                                                                                   
+                                                                          + 2.75e06
+                                                                                   
+ 
+Continuous-time transfer function.
+Model Properties
+>> disp('Transfer Function:')
+Transfer Function:
+>> Gtf
+
+Gtf = 
+
+                                                                         
+            45 s^5 + 2925 s^4 + 51390 s^3 + 147240 s^2 + 133200 s + 53280
+                                                                         
+  ---------------------------------------------------------------------------------
+                                                                                   
+  s^7 + 115 s^6 + 4499 s^5 + 70700 s^4 + 553692 s^3 + 5.201e06 s^2 + 3.483e06 s    
+                                                                                   
+                                                                          + 2.75e06
+                                                                                   
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+B
+>> %  bentuk polynomial dan bentuk terfaktor
+>> % Membuat fungsi transfer
+>> G = 56*(s+14)*(s^3+49*s^2+62*s+53)/((s^3+81*s^2+76*s+65)*(s^2+88*s+33)*(s^2+56*s+77))
+
+G =
+
+((56*s + 784)*(s^3 + 49*s^2 + 62*s + 53))/((s^2 + 88*s + 33)*(s^2 + 56*s + 77)*(s^3 + 81*s^2 + 76*s + 65))
+>> % Menampilkan bentuk symbolic
+>> disp('Fungsi Transfer:')
+Fungsi Transfer:
+>> pretty(G)
+3 2
+(56 s + 784) (s + 49 s + 62 s + 53)
+----------------------------------------------------------
+2 2 3 2
+(s + 88 s + 33) (s + 56 s + 77) (s + 81 s + 76 s + 65)
+
+>> % Bentuk polynomial
+>> [num,den] = numden(G)
+
+num =
+
+56*(s + 14)*(s^3 + 49*s^2 + 62*s + 53)
+
+
+den =
+
+(s^2 + 88*s + 33)*(s^2 + 56*s + 77)*(s^3 + 81*s^2 + 76*s + 65)
+>> num_poly = expand(num)
+
+num_poly =
+
+56*s^4 + 3528*s^3 + 41888*s^2 + 51576*s + 41552
+>> den_poly = expand(den)
+
+den_poly =
+
+s^7 + 225*s^6 + 16778*s^5 + 427711*s^4 + 1093333*s^3 + 1188715*s^2 + 753676*s + 165165
+>> disp('Pembilang Polynomial:')
+Pembilang Polynomial:
+>> disp(num_poly)
+56*s^4 + 3528*s^3 + 41888*s^2 + 51576*s + 41552
+>> disp('Penyebut Polynomial:')
+Penyebut Polynomial:
+>> disp(den_poly)
+s^7 + 225*s^6 + 16778*s^5 + 427711*s^4 + 1093333*s^3 + 1188715*s^2 + 753676*s + 165165
+>> % Bentuk terfaktor
+>> disp('Bentuk Factored:')
+Bentuk Factored:
+>> factor(num_poly)
+
+ans =
+
+[56, s + 14, s^3 + 49*s^2 + 62*s + 53]
+>> factor(den_poly)
+
+ans =
+
+[s^2 + 56*s + 77, s^3 + 81*s^2 + 76*s + 65, s^2 + 88*s + 33]
+>> % Konversi ke Transfer Function
+>> num_coef = sym2poly(num_poly)
+
+num_coef = 1×5
+56	3528	41888	51576	41552
+
+>> den_coef = sym2poly(den_poly)
+
+den_coef = 1×8
+1	225	16778	427711	1093333	1188715	753676	165165
+
+>> Gtf = tf(double(num_coef),double(den_coef))
+
+Gtf = 
+
+                                                                  
+                   56 s^4 + 3528 s^3 + 41888 s^2 + 51576 s + 41552
+                                                                  
+  ---------------------------------------------------------------------------------
+                                                                                   
+  s^7 + 225 s^6 + 16778 s^5 + 427711 s^4 + 1.093e06 s^3 + 1.189e06 s^2 + 753676 s  
+                                                                                   
+                                                                           + 165165
+                                                                                   
+ 
+Continuous-time transfer function.
+Model Properties
+>> disp('Transfer Function:')
+Transfer Function:
+>> Gtf
+
+Gtf = 
+
+                                                                  
+                   56 s^4 + 3528 s^3 + 41888 s^2 + 51576 s + 41552
+                                                                  
+  ---------------------------------------------------------------------------------
+                                                                                   
+  s^7 + 225 s^6 + 16778 s^5 + 427711 s^4 + 1.093e06 s^3 + 1.189e06 s^2 + 753676 s  
+                                                                                   
+                                                                           + 165165
+                                                                                   
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
