@@ -1,0 +1,615 @@
+>> % LATIHAN MANDIRI OPEN LOOP
+ 
+>> % Contoh Soal 1 – Koneksi Seri Dua Sistem
+>> % TENTUKAN :
+>> % 1. Fungsi transfer total T (s)
+>> % 2. Polinomial pembilang dan penyebut
+>> % LANGKAH PENYELESAIAN
+>> % Fungsi transfer sistem 1
+>> num1 = [1 2]
+
+num1 = 1×2
+1	2
+
+>> den1 = [1 4]
+
+den1 = 1×2
+1	4
+
+>> % Fungsi transfer sistem 2
+>> num2 = [3]
+
+num2 =
+
+3
+
+>> den2 = [1 2 5]
+
+den2 = 1×3
+1	2	5
+
+>> % Menghitung koneksi seri
+>> [num, den] = series(num1, den1, num2, den2)
+
+num = 1×4
+0	0	3	6
+
+
+den = 1×4
+1	6	13	20
+
+>> % Menampilkan hasil
+>> disp('Pembilang:')
+Pembilang:
+>> disp(num)
+0 0 3 6
+
+>> disp('Penyebut:')
+Penyebut:
+>> disp(den)
+     1     6    13    20
+
+>> % Membentuk fungsi transfer
+>> sys = tf(num, den)
+
+sys = 
+
+          3 s + 6
+  -----------------------
+  s^3 + 6 s^2 + 13 s + 20
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan fungsi transfer
+>> sys
+
+sys = 
+
+          3 s + 6
+  -----------------------
+  s^3 + 6 s^2 + 13 s + 20
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
+>> % CONTOH SOAL 2
+>> % Contoh Soal 2 – Koneksi Seri Tiga Sistem
+>> % Tentukan fungsi transfer total dari ketiga sistem
+>> % LANGKAH PENYELESAIAN
+>> % Sistem 1
+>> num1 = [2]
+
+num1 =
+
+2
+
+>> den1 = [1 1]
+
+den1 = 1×2
+1	1
+
+>> sys1 = tf(num1, den1)
+
+sys1 = 
+
+2
+-----
+s + 1
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 2
+>> num2 = [1 3]
+
+num2 = 1×2
+1	3
+
+>> den2 = [1 5]
+
+den2 = 1×2
+1	5
+
+>> sys2 = tf(num2, den2)
+
+sys2 = 
+
+s + 3
+-----
+s + 5
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 3
+>> num3 = [1]
+
+num3 =
+
+1
+
+>> den3 = [1 4 4]
+
+den3 = 1×3
+1	4	4
+
+>> sys3 = tf(num3, den3)
+
+sys3 = 
+
+        1
+  -------------
+  s^2 + 4 s + 4
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Koneksi seri
+>> sys_total = series(series(sys1, sys2), sys3)
+
+sys_total = 
+
+               2 s + 6
+  ---------------------------------
+  s^4 + 10 s^3 + 33 s^2 + 44 s + 20
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan hasil
+>> sys_total
+
+sys_total = 
+
+               2 s + 6
+  ---------------------------------
+  s^4 + 10 s^3 + 33 s^2 + 44 s + 20
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
+>> % CONTOH SOAL NO 3
+>> % Contoh Soal 3 – Koneksi Paralel Dua Sistem
+>> % Tentukan:
+>> % 1. Fungsi transfer total
+>> % 2. Polinomial pembilang dan penyebut
+>> % LANGKAH PENYELESAIAN
+>> % Fungsi transfer sistem 1
+>> num1 = [2]
+
+num1 =
+
+2
+
+>> den1 = [1 3]
+
+den1 = 1×2
+1	3
+
+>> % Fungsi transfer sistem 2
+>> num2 = [1 1]
+
+num2 = 1×2
+1	1
+
+>> den2 = [1 3 2]
+
+den2 = 1×3
+1	3	2
+
+>> % Menghitung koneksi paralel
+>> [num, den] = parallel(num1, den1, num2, den2)
+
+num = 1×4
+0	3	10	7
+
+
+den = 1×4
+1	6	11	6
+
+>> % Menampilkan koefisien
+>> disp('Pembilang:')
+Pembilang:
+>> disp(num)
+0 3 10 7
+
+>> disp('Penyebut:')
+Penyebut:
+>> disp(den)
+     1     6    11     6
+
+>> % Membentuk fungsi transfer
+>> sys = tf(num, den)
+
+sys = 
+
+     3 s^2 + 10 s + 7
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan hasil
+>> sys
+
+sys = 
+
+     3 s^2 + 10 s + 7
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
+>> % CONTOH SOAL NO 4
+>> % Contoh Soal 4 – Koneksi Paralel Tiga Sistem
+>> % Tentukan fungsi transfer total sistem tersebut
+>> % LANGKAH PENYELESAIAN
+>> % Sistem 1
+>> num1 = [1]
+
+num1 =
+
+1
+
+>> den1 = [1 1]
+
+den1 = 1×2
+1	1
+
+>> sys1 = tf(num1, den1)
+
+sys1 = 
+
+1
+-----
+s + 1
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 2
+>> num2 = [2]
+
+num2 =
+
+2
+
+>> den2 = [1 2]
+
+den2 = 1×2
+1	2
+
+>> sys2 = tf(num2, den2)
+
+sys2 = 
+
+2
+-----
+s + 2
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 3
+>> num3 = [3]
+
+num3 =
+
+3
+
+>> den3 = [1 3]
+
+den3 = 1×2
+1	3
+
+>> sys3 = tf(num3, den3)
+
+sys3 = 
+
+    3
+  -----
+  s + 3
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Koneksi paralel
+>> sys_total = parallel(parallel(sys1, sys2), sys3)
+
+sys_total = 
+
+    6 s^2 + 22 s + 18
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan hasil
+>> sys_total
+
+sys_total = 
+
+    6 s^2 + 22 s + 18
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
+>> % PENYELESAIAN SOAL LATIHAN MANDIRI 
+>> % SOAL 1 
+>> % Latihan 1 – Koneksi Seri
+>> % Fungsi transfer sistem 1
+>> num1 = [2]
+
+num1 =
+
+2
+
+>> den1 = [1 2]
+
+den1 = 1×2
+1	2
+
+>> % Fungsi transfer sistem 2
+>> num2 = [1 1]
+
+num2 = 1×2
+1	1
+
+>> den2 = [1 3 2]
+
+den2 = 1×3
+1	3	2
+
+>> % Menghitung koneksi seri
+>> [num, den] = series(num1, den1, num2, den2)
+
+num = 1×4
+0	0	2	2
+
+
+den = 1×4
+1	5	8	4
+
+>> 
+
+
+
+>> % SOAL NO 2
+>> % Latihan 2 – Koneksi Paralel
+>> % Tentukan fungsi transfer total T(s)
+>> % Fungsi transfer sistem 1
+>> num1 = [3]
+
+num1 =
+
+3
+
+>> den1 = [1 1]
+
+den1 = 1×2
+1	1
+
+>> % Fungsi transfer sistem 2
+>> num2 = [1]
+
+num2 =
+
+     1
+
+>> den2 = [1 2 1]
+
+den2 = 1×3
+1	2	1
+
+>> % Menghitung koneksi paralel
+>> [num, den] = parallel(num1, den1, num2, den2)
+
+num = 1×4
+0	3	7	4
+
+
+den = 1×4
+1	3	3	1
+
+>> 
+
+
+
+>> % SOAL NO 3
+>> % Latihan 3 – Koneksi Seri Tiga Sistem
+>> % Tentukan fungsi transfer total
+>> % Sistem 1
+>> num1 = [1]
+
+num1 =
+
+1
+
+>> den1 = [1 2]
+
+den1 = 1×2
+1	2
+
+>> sys1 = tf(num1, den1)
+
+sys1 = 
+
+1
+-----
+s + 2
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 2
+>> num2 = [2]
+
+num2 =
+
+2
+
+>> den2 = [1 2]
+
+den2 = 1×2
+1	2
+
+>> sys2 = tf(num2, den2)
+
+sys2 = 
+
+2
+-----
+s + 2
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 3
+>> num3 = [1]
+
+num3 =
+
+1
+
+>> den3 = [1 3]
+
+den3 = 1×2
+1	3
+
+>> sys3 = tf(num3, den3)
+
+sys3 = 
+
+    1
+  -----
+  s + 3
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Koneksi seri
+>> sys_total = series(series(sys1, sys2), sys3)
+
+sys_total = 
+
+             2
+  -----------------------
+  s^3 + 7 s^2 + 16 s + 12
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan hasil
+>> sys_total
+
+sys_total = 
+
+             2
+  -----------------------
+  s^3 + 7 s^2 + 16 s + 12
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
+>> % SOAL NO 4
+>> % Latihan 4 – Koneksi Paralel Tiga Sistem
+>> % Tentukan fungsi transfer total
+>> % Sistem 1
+>> num1 = [1]
+
+num1 =
+
+1
+
+>> den1 = [1 1]
+
+den1 = 1×2
+1	1
+
+>> sys1 = tf(num1, den1)
+
+sys1 = 
+
+1
+-----
+s + 1
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 2
+>> num2 = [2]
+
+num2 =
+
+2
+
+>> den2 = [1 2]
+
+den2 = 1×2
+1	2
+
+>> sys2 = tf(num2, den2)
+
+sys2 = 
+
+2
+-----
+s + 2
+
+Continuous-time transfer function.
+Model Properties
+>> % Sistem 3
+>> num3 = [1]
+
+num3 =
+
+1
+
+>> den3 = [1 3]
+
+den3 = 1×2
+1	3
+
+>> sys3 = tf(num3, den3)
+
+sys3 = 
+
+    1
+  -----
+  s + 3
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Koneksi paralel
+>> sys_total = parallel(parallel(sys1, sys2), sys3)
+
+sys_total = 
+
+    4 s^2 + 16 s + 14
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> % Menampilkan hasil
+>> sys_total
+
+sys_total = 
+
+    4 s^2 + 16 s + 14
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
+
+
+
