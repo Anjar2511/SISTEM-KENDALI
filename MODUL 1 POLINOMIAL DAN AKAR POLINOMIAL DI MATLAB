@@ -1,1 +1,251 @@
+MODUL 1 CONTOH 1.1 S.D 1.4
+>> % Contoh 1.1
+>> % a) Definisikan polynomial
+>> p = [1 -2 1]
+p = 1×3
+1 -2 1
+>> % b) Hitunglah akar-akar polynomial
+>> r = roots(p)
+r = 2×1
+1 1
+>> % c) Hitunglah nilai polynomial untuk t = 1
+>> pvalue = polyval(p,1)
+pvalue =
+0
+
+
+>> % Contoh 1.2
+>> % mengubah polynomial simbolik menjadi matriks polynomial
+>> syms t
+>> sym = t^3+2*t+6
+sym =
+t^3 + 2*t + 6
+>> % mengubah polynomial simbolik menjadi matriks
+polynomial
+>> poly = sym2poly(sym)
+poly = 1×4
+1 0 2 6
+>> % mengubah polynomial matriks menjadi simbolik polynomial
+>> symagain = poly2sym(poly)
+symagain =
+x^3 + 2*x + 6
+
+
+>> % Contoh 1.3
+>> % Ekstrak koefisien polynomial
+>> sym t
+ans =t
+>> syms t
+>> p = 8*t^+4*t^5-2*t^3+7*t+2
+p =
+8*t^9 - 2*t^3 + 7*t + 2
+>> % ekstrak koefisien kedalam array
+>> coeff = coeffs(p) 
+coeff =
+[2, 7, -2, 8]
+
+
+>> % Contoh 1.4
+>> % Perkalian polynomial diperoleh dengan menggunakan funsi conv()
+>> p = [3 2 1]
+p = 1×3
+3 2 1
+>> q = [1 4]
+q = 1×21 4
+>> n = conv(p,q)
+n = 1×4
+3 14 9 4
+>> p_val = polyval (n,-5)
+>> p_val = -66
+
+
+MODUL 1 SOAL LATIHAN NO 1 S.D 3
+>> % soal 1
+>> % p1 (s)= s^3+5*s^2+3*s+10
+>> syms s
+>> sym = s^3+5*s^2+3*s+10
+sym =
+s^3 + 5*s^2 + 3*s + 10
+>> poly = sym2poly(sym)
+poly = 1×4
+1 5 3 10
+>> % p2 (s)= s^4+7*s^3+5*s^2+8*s+15
+>> syms s>> sym = s^4+7*s^3+5*s^2+8*s+15
+sym =
+s^4 + 7*s^3 + 5*s^2 + 8*s + 15
+>> poly = sym2poly(sym)
+poly = 1×5
+1 7 5 8 15
+>> % p3 (s)= s^5+15*s^4+10*s^3+6*s^2+3*s+9
+>> syms s
+>> sym = s^5+15*s^4+10*s^3+6*s^2+3*s+9
+sym =
+s^5 + 15*s^4 + 10*s^3 + 6*s^2 + 3*s + 9
+>> poly = sym2poly(sym)
+poly = 1×6
+1 15 10 6 3 9
+>> % a) p1(2),p2(2),p2(3)>> % p1 (x)=2
+>> p1 = [1 5 3 10]
+p1 = 1×4
+1 5 3 10
+>> p1_value = polyval (p1,2)
+p1_value =
+44
+>> % p2 (x)=2
+>> p2 = [1 7 5 8 15]
+p2 = 1×5
+1 7 5 8 15
+>> p2_value = polyval (p2,2)
+p2_value =
+123
+>> % p3 (x)=3>> p3 = [1 15 10 6 3 9]
+p3 = 1×6
+1 15 10 6 3 9
+>> p3_value = polyval (p3,3)
+p3_value =
+1800
+>> % perkalian (p1,p2) (p3)
+>> p1 = [1 5 3 10]
+p1 = 1×4
+1 5 3 10
+>> p2 = [1 7 5 8 15]
+p2 = 1×5
+1 7 5 8 15
+>> n =conv(p1,p2)
+n = 1×81 12 43 64 140 149 125 150
+>> p3 = [1 15 10 6 3 9]
+p3 = 1×6
+1 15 10 6 3 9
+>> n =conv(n,p3)
+n = 1×13
+1 27 233 835 1605 3192 4381 4934 5390 3957 2616
+1575 1350
+>> % pembagian (p1/p2) (p3)
+>> p1 = [1 5 3 10]
+p1 = 1×4
+1 5 3 10
+>> p2 = [1 7 5 8 15]
+p2 = 1×5
+1 7 5 8 15
+>> n =deconv (p1,p2)n =
+0
+>> p3 = [1 15 10 6 3 9]
+p3 = 1×6
+1 15 10 6 3 9
+>> m =deconv (n,p3)
+m =
+0
+p_val =
+-66
+
+
+>> % soal no.2
+>> % Definisikan setiap polynomial ke dalam bentuk vektor
+>> % p1,p2,p3,p4,p5 (x)=2
+>> % p1 (x) = x^5+2*x^4-3*x^3+7*x^2-8*x+7
+>> p1 =[1 2 -3 7 -8 7]p1 = 1×6
+1 2 -3 7 -8 7
+>> p1_value = polyval(p1,2)
+p1_value =
+59
+>> % p2 (x) = x^4+3*x^3-5*x^2+9*x+11
+>> p2 =[1 3 -5 9 11]
+p2 = 1×5
+1 3 -5 9 11
+>> p2_value = polyval(p2,2)
+p2_value =
+49
+>> % p3 (x) = x^3-2*x^2-3*x+9
+>> p3 =[1 -2 -3 9]p3 = 1×4
+1 -2 -3 9
+>> p3_value = polyval(p3,2)
+p3_value =
+3
+>> % p4 (x) = x^2-5*x+13
+>> p4 =[1 -5 13]
+p4 = 1×3
+1 -5 13
+>> p4_value = polyval(p4,2)
+p4_value =
+7
+>> % p5 (x) = x+5
+>> p5 =[1 5]
+p5 = 1×21 5
+>> p5_value = polyval(p5,2)
+p5_value =
+7
+
+
+>> % soal no.3
+>> % hitung akar polynomial
+>> % p1 (x)= x^7+8*x^6+5*x^5+4*x^4+3*x^3+2*x^2+x+1
+>> p1 = [1 8 5 4 3 2 1 1]
+p1 = 1×8
+1 8 5 4 3 2 1 1
+>> r_p1 =roots(p1)
+r_p1 = 7×1 complex
+-7.3898 + 0.0000i
+-0.6570 + 0.3613i
+-0.6570 - 0.3613i
+0.4268 + 0.5473i
+0.4268 - 0.5473i
+-0.0749 + 0.7030i-0.0749 - 0.7030i
+>> % p2 (x)= x^6-7*x^6+7*x^5+15*x^4-10*x^3-8*x^2+7*x+15
+>> p2 = [1 -7 7 15 -10 -8 7 15]
+p2 = 1×8
+1 -7 7 15 -10 -8 7 15
+>> r_p2 =roots(p2)
+r_p2 = 7×1 complex
+5.1625 + 0.0000i
+2.4906 + 0.0000i
+0.8961 + 0.6912i
+0.8961 - 0.6912i
+-1.2191 + 0.0000i
+-0.6131 + 0.6094i
+-0.6131 - 0.6094i
+>> % p3 (x)= x^5-13*x^4+10*x^3+12*x^2+8*x-15
+>> p3 =[1 -13 10 12 8 -15]
+p3 = 1×6
+1 -13 10 12 8 -15>> r_p3 =roots(p3)
+r_p3 = 5×1 complex
+12.0867 + 0.0000i
+-0.7057 + 0.7061i
+-0.7057 - 0.7061i
+1.4875 + 0.0000i
+0.8371 + 0.0000i
+>> % p4 (x)= x^4+7*x^3+12*x^2-25*x+8
+>> p4 =[1 7 12 -25 8]
+p4 = 1×5
+1 7 12 -25 8
+>> r_p4 =roots(p4)
+r_p4 = 4×1 complex
+-4.1331 + 2.2411i
+-4.1331 - 2.2411i
+0.8305 + 0.0000i
+0.4358 + 0.0000i
+>> % p5 (x)= x^3+15*x^2-23*x+105
+>> p5 =[1 15 -23 105]p5 = 1×4
+1 15 -23 105
+>> r_p5 =roots(p5)
+r_p5 = 3×1 complex
+-16.7477 + 0.0000i
+0.8738 + 2.3465i
+0.8738 - 2.3465i
+>> % p6 (x)= x^2-18^x+23
+>> p6 =[1 -18 23]
+p6 = 1×3
+1 -18 23
+>> r_p6 =roots(p6)
+r_p6 = 2×1
+16.6158
+1.3842
+>> % p7 (x)= x+7
+>> p7 =[1 7]p7 = 1×2
+1 7
+>> r_p7 =roots(p7)
+r_p7 =
+-7
+
+
+
 
